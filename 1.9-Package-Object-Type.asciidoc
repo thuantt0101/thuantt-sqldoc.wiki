@@ -1,3 +1,4 @@
+* EXAMPLE 1
 ```
 CREATE OR REPLACE 
 PACKAGE COMP_PKG AS 
@@ -52,3 +53,51 @@ BEGIN
 
 END;
 ```
+* EXAMPLE 2
+```
+create or replace PROCEDURE TEST1 
+IS
+
+
+
+CURSOR c_PERSON is
+    SELECT 
+    PERSON_ID
+    ,SCORE
+    ,PERSON_NAME
+    FROM PERSON;
+    
+TYPE rrd_person_score IS RECORD
+(
+    PERSON_ID NUMBER,
+    PERSON_SCORE NUMBER
+);
+
+TYPE tls_person_score IS TABLE OF rrd_person_score INDEX BY binary_integer;
+ls_person_score tls_person_score;
+
+   
+        
+v_counter integer :=0;
+
+BEGIN
+  
+FOR n IN c_PERSON 
+LOOP
+    v_counter := v_counter + 1;
+    ls_person_score(v_counter).person_id := n.PERSON_ID;
+    ls_person_score(v_counter).PERSON_SCORE := n.SCORE;
+    
+END LOOP;
+
+
+FOR N IN 1..v_counter LOOP
+    dbms_output.put_line(ls_person_score(N).PERSON_ID);    
+    dbms_output.put_line(ls_person_score(N).PERSON_SCORE);    
+END LOOP;
+  
+END TEST1;
+```
+
+
+
