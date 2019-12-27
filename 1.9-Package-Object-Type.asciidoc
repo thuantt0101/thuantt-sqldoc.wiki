@@ -1,0 +1,54 @@
+```
+CREATE OR REPLACE 
+PACKAGE COMP_PKG AS 
+  
+   TYPE person_score IS RECORD
+   (
+      person_id        PERSON.PERSON_ID%TYPE,
+      score   NUMBER
+   );
+  
+  
+    FUNCTION person_info (person_id IN PERSON.PERSON_ID%TYPE)
+    RETURN person_score;
+
+END COMP_PKG;
+```
+
+```
+CREATE OR REPLACE
+PACKAGE BODY COMP_PKG AS
+
+  FUNCTION person_info (person_id IN PERSON.PERSON_ID%TYPE)
+    RETURN person_score IS
+    l_person   person_score;
+  BEGIN
+    
+    SELECT PERSON_ID,SCORE 
+    INTO l_person
+    FROM PERSON        
+    WHERE PERSON_ID = person_id
+    ;
+    
+    return l_person;
+    
+  END person_info;
+
+END COMP_PKG;
+```
+```
+
+
+DECLARE
+
+   l_person   COMP_PKG.person_score;
+   
+
+BEGIN
+
+   l_person := COMP_PKG.person_info(1);
+
+   DBMS_OUTPUT.put_line ('score = ' || l_person.score);
+
+END;
+```
